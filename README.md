@@ -200,20 +200,6 @@ JWT_SECRET=your_secret_key
 PORT=3000
 ```
 
----
-
-## 📸 Screenshots
-
-Add screenshots here.
-
-- Login Page
-- Registration Page
-- Chat Interface
-- AI Response
-- Agent Routing Flow
-
----
-
 ## 🎯 Future Improvements
 
 - Voice-based customer support
@@ -236,12 +222,6 @@ Add screenshots here.
 B.Tech CSE Student
 
 AI | Machine Learning | Full Stack Development | Generative AI
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
 
 ---
 
