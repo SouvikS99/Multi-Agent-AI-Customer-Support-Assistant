@@ -1,4 +1,3 @@
-# Multi-Agent-AI-Customer-Support-Assistant
 # 🤖 Multi-Agent AI Customer Support System
 
 An AI-powered customer support platform that leverages **LangGraph**, **LangChain**, and **Retrieval-Augmented Generation (RAG)** to provide accurate, context-aware responses through multiple specialized AI agents. The system intelligently routes customer queries to the appropriate agent, delivering fast and reliable support with a modern React frontend and Node.js backend.
