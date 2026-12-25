@@ -70,17 +70,15 @@ function ChatBox({ conversationId }) {
 
             addMessage({
 
-            role: "assistant",
+                role: "assistant",
 
-            content: res.data.reply,
+                content:
+                    err.response?.data?.message ||
+                    "Sorry, something went wrong. Please try again.",
 
-            agent: res.data.agent,
+                timestamp: new Date()
 
-            sources: res.data.sources,
-
-            timestamp: new Date()
-
-        });
+            });
 
         }
 

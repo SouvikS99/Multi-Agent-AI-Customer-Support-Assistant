@@ -13,7 +13,8 @@ async function connectMongoClient() {
 
     await client.connect();
 
-    database = client.db("customersupportdb");
+    // Use the database named in MONGO_URI, the same one mongoose writes to
+    database = client.db();
 
     console.log("MongoDB Atlas Connected");
 

@@ -18,7 +18,7 @@ const validAgents = [
     "escalation"
 ];
 
-async function chooseAgent(question) {
+async function chooseAgent(question, history = "") {
 
     const response = await model.invoke([
         {
@@ -27,7 +27,9 @@ async function chooseAgent(question) {
         },
         {
             role: "user",
-            content: question
+            content: history
+                ? `Conversation so far:\n${history}\n\nClassify this latest question:\n${question}`
+                : question
         }
     ]);
 

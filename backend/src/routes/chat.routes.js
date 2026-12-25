@@ -14,15 +14,9 @@ router.post(
     chatController.chat
 );
 
-router.post("/new",async(req,res)=>{
+router.post("/new",authMiddleware,async(req,res)=>{
 
-const{
-
-userId
-
-}=req.body;
-
-const conversation=await conversationService.createConversation(userId);
+const conversation=await conversationService.createConversation(req.user.id);
 
 res.json({
 

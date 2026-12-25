@@ -6,15 +6,19 @@ async function chat(req, res) {
         const { conversationId, message } = req.body;
 
         // Validate input
-        if (!conversationId || !message) {
+        if (typeof conversationId !== "string" || !conversationId ||
+            typeof message !== "string" || !message.trim()) {
             return res.status(400).json({
                 success: false,
                 message: "conversationId and message are required"
             });
         }
 
-        // Get conversation
-        const conversation = await conversationService.getConversation(conversationId);
+        // Get conversation (only if it belongs to the logged-in user)
+        const conversation = await conversationService.getConversation(
+            conversationId,
+            req.user.id
+        );
 
         if (!conversation) {
             return res.status(404).json({
@@ -26,14 +30,8 @@ async function chat(req, res) {
         // Save user message
         await conversationService.addUserMessage(conversationId, message);
 
-        // Build updated history (includes latest user message)
-        const history = [
-            ...conversation.messages,
-            {
-                role: "user",
-                content: message
-            }
-        ]
+        // Earlier turns only: the new message is passed separately as the question
+        const history = conversation.messages
             .map(msg => `${msg.role}: ${msg.content}`)
             .join("\n");
 

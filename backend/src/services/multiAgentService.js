@@ -5,7 +5,7 @@ const agents = require("../agents");
 async function ask(question, history = "") {
 
     // Choose the best agent
-    const agentName = await supervisor.chooseAgent(question);
+    const agentName = await supervisor.chooseAgent(question, history);
 
     console.log("Selected Agent:", agentName);
 

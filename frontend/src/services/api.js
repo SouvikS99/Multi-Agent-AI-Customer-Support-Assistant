@@ -30,7 +30,10 @@ API.interceptors.response.use(
 
     (error) => {
 
-        if (error.response?.status === 401) {
+        // A 401 from login means a wrong password, not an expired session
+        const isAuthRequest = error.config?.url?.startsWith("/auth/");
+
+        if (error.response?.status === 401 && !isAuthRequest) {
 
             localStorage.removeItem("token");
 

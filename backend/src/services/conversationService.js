@@ -14,9 +14,9 @@ async function createConversation(userId) {
 
 }
 
-async function getConversation(conversationId){
+async function getConversation(conversationId,userId){
 
-    return await Conversation.findById(conversationId);
+    return await Conversation.findOne({ _id: conversationId, user: userId });
 
 }
 

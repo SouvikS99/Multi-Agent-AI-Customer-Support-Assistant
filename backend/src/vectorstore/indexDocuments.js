@@ -16,6 +16,11 @@ async function indexDocuments() {
 
     console.log(`Created ${chunks.length} chunks`);
 
+    // Stop before deleteMany so an empty folder can't wipe the existing index
+    if (chunks.length === 0) {
+        throw new Error("No text found in knowledge_base/*.pdf, nothing to index");
+    }
+
     const documents = [];
 
     for (const chunk of chunks) {

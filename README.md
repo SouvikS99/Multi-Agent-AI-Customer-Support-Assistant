@@ -84,7 +84,7 @@ An AI-powered customer support platform that leverages **LangGraph**, **LangChai
 
 - LangChain
 - LangGraph
-- OpenAI GPT
+- Llama 3.3 70B via Groq
 - Retrieval-Augmented Generation (RAG)
 - Vector Database
 - Embeddings
@@ -94,29 +94,16 @@ An AI-powered customer support platform that leverages **LangGraph**, **LangChai
 ## 📂 Project Structure
 
 ```
-Multi-Agent-AI/
-│
 ├── frontend/
-│   ├── src/
-│   ├── components/
-│   ├── pages/
-│   └── context/
+│   ├── index.html
+│   ├── vite.config.js
+│   └── src/            # components, pages, context, hooks, services
 │
-├── backend/
-│   ├── routes/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── graph/
-│   │   ├── nodes/
-│   │   ├── prompts/
-│   │   └── workflow.js
-│   ├── knowledge_base/
-│   ├── vectorstore/
-│   └── server.js
-│
-├── README.md
-└── package.json
+└── backend/
+    ├── server.js
+    ├── indexKnowledge.js
+    ├── knowledge_base/ # put the PDFs here
+    └── src/            # routes, controllers, models, agents, langgraph, ...
 ```
 
 ---
@@ -188,17 +175,34 @@ npm start
 
 ## 🔑 Environment Variables
 
-Create a `.env` file inside the backend folder.
+Copy `backend/.env.example` to `backend/.env` and fill it in.
 
 ```env
-OPENAI_API_KEY=your_openai_api_key
+# Include the database name in the URI
+MONGO_URI=your_mongodb_connection_string
 
-MONGODB_URI=your_mongodb_connection_string
+GROQ_API_KEY=your_groq_api_key
 
 JWT_SECRET=your_secret_key
 
 PORT=3000
 ```
+
+## 📥 Index the Knowledge Base
+
+1. Put the PDFs in `backend/knowledge_base/`.
+2. Run `npm run index` inside `backend/`.
+3. In MongoDB Atlas, create a Vector Search index named `knowledge_index` on the `knowledges` collection:
+
+```json
+{
+  "fields": [
+    { "type": "vector", "path": "embedding", "numDimensions": 384, "similarity": "cosine" }
+  ]
+}
+```
+
+---
 
 ## 🎯 Future Improvements
 
